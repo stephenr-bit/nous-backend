@@ -50,14 +50,14 @@ async def find_similar_notes(
     """)
     
     result = await db.execute(
-        query,
-        {
-            "embedding": embedding,
-            "note_id": str(note_id),
-            "threshold": settings.SIMILARITY_THRESHOLD,
-            "limit": limit
-        }
-    )
+    query,
+    {
+        "embedding": "[" + ",".join(map(str, embedding)) + "]",
+        "note_id": str(note_id),
+        "threshold": settings.SIMILARITY_THRESHOLD,
+        "limit": limit
+    }
+)   
     
     return [
         {
@@ -162,7 +162,7 @@ async def get_note_connections(
             n.id,
             n.title,
             n.created_at,
-            n.metadata,
+            n.note_metadata,
             nc.connection_type,
             nc.strength
         FROM note_connections nc

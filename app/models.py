@@ -22,8 +22,8 @@ class Note(Base):
     embedding = Column(Vector(1536), nullable=True)
     
     # Metadata stored as JSON
-    metadata = Column(JSONB, nullable=True, default={})
-    # Example metadata: {"tags": ["python", "fastapi"], "source_url": "...", ...}
+    note_metadata = Column(JSONB, nullable=True, default={})
+    # Example note_metadata: {"tags": ["python", "fastapi"], "source_url": "...", ...}
     
     # Timestamps
     created_at = Column(DateTime(timezone=True), server_default=func.now())

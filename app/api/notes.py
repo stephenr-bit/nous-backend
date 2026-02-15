@@ -9,7 +9,7 @@ from typing import List
 from uuid import UUID
 
 from app.database import get_db
-from app.models import Note
+from app.models import Note, NoteConnection
 from app.schemas import NoteCreate, NoteUpdate, NoteResponse, NoteListResponse, NoteWithConnections
 from app.services.embeddings import generate_embedding
 from app.services.connections import update_note_connections, get_note_connections
@@ -87,13 +87,13 @@ async def list_notes(
         ) or 0
         
         notes_list.append({
-            "id": note.id,
-            "title": note.title,
-            "preview": note.content[:150] + "..." if len(note.content) > 150 else note.content,
-            "metadata": note.metadata or {},
-            "created_at": note.created_at,
-            "connections": conn_count
-        })
+    "id": note.id,
+    "title": note.title,
+    "preview": note.content[:150] + "..." if len(note.content) > 150 else note.content,
+    "metadata": note.note_metadata or {},
+    "created_at": note.created_at,
+    "connections": conn_count
+})
     
     return notes_list
 

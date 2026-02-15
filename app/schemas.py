@@ -24,8 +24,22 @@ class NoteUpdate(BaseModel):
     content: Optional[str] = Field(None, min_length=1)
     metadata: Optional[Dict[str, Any]] = None
 
-
 class NoteResponse(BaseModel):
+    """Schema for note response"""
+    id: UUID
+    title: str
+    content: str
+    metadata: Dict[str, Any] = Field(alias='note_metadata')
+    created_at: datetime
+    updated_at: Optional[datetime]
+    
+    # Optional: include connections in response
+    connections: Optional[int] = None  # Number of connections
+    
+    class Config:
+        from_attributes = True
+        populate_by_name = True
+        
     """Schema for note response"""
     id: UUID
     title: str

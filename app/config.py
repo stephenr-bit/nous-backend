@@ -14,7 +14,7 @@ class Settings(BaseSettings):
     DEBUG: bool = True
     
     # Database
-    DATABASE_URL: str = "postgresql+asyncpg://postgres:postgres@localhost:5432/nous"
+    DATABASE_URL: str = "postgresql+asyncpg://test_user:trial@localhost:5432/nous"
     
     # CORS - Frontend URLs
     CORS_ORIGINS: List[str] = [

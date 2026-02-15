@@ -1,0 +1,32 @@
+# FastAPI and server
+fastapi==0.109.0
+uvicorn[standard]==0.27.0
+python-multipart==0.0.6
+
+# Database
+sqlalchemy==2.0.25
+asyncpg==0.29.0
+alembic==1.13.1
+
+# pgvector for embeddings
+pgvector==0.2.4
+
+# OpenAI
+openai==1.10.0
+
+# Utilities
+pydantic==2.5.3
+pydantic-settings==2.1.0
+python-dotenv==1.0.0
+
+# Data processing
+numpy==1.26.3
+
+# Optional: Self-hosted embeddings (uncomment if needed)
+# sentence-transformers==2.3.1
+# torch==2.1.2
+
+# Development
+pytest==7.4.4
+pytest-asyncio==0.23.3
+httpx==0.26.0
